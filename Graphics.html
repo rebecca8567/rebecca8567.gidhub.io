@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Graphics • Rebecca</title>
+  <meta name="description" content="Rebecca's graphics and design work — student in Canada studying Communications Technology." />
+
+  <style>
+    :root{
+      /* Simple, pastel pink theme (adjustable) */
+      --bg: #ffffff;           /* Light background for simplicity */
+      --text: #1f2937;         /* Slate gray text */
+      --muted: #6b7280;        /* Muted gray */
+      --card: #f8fafc;         /* Very light card */
+      --border: #e5e7eb;       /* Light border */
+      --accent: #f4a7b9;       /* Pastel pink */
+      --accent-2: #ffd6e0;     /* Lighter pink for gradients/hover */
+      --maxw: 1100px;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(0,0,0,.06);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin:0; padding:0; }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 10% -20%, rgba(244,167,185,.15), transparent 60%),
+        radial-gradient(1000px 500px at 110% 10%, rgba(255,214,224,.25), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a { color: #b91c1c; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+
+    /* Header / Nav */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(8px);
+      background: rgba(255,255,255,.7);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing:.2px; color: #111827; }
+    .brand .logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    nav ul { display: flex; gap: 16px; list-style: none; margin: 0; padding: 0; }
+    nav a { padding: 8px 10px; border-radius: 8px; color: #374151; font-weight: 600; }
+    nav a:hover { background: var(--accent-2); text-decoration: none; }
+
+    /* Gallery */
+    .gallery {
+      padding: 60px 0;
+      min-height: calc(100vh - 200px);
+    }
+
+    .gallery-title {
+      font-size: 2rem; margin: 0 0 40px; font-weight: 800;
+      background: linear-gradient(180deg, #111827, #6b7280);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      text-align: center;
+    }
+
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;
+    }
+
+    .gallery-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,.1);
+    }
+
+    .gallery-item img {
+      width: 100%; height: auto; object-fit: contain; border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .gallery-item h3 {
+      margin: 0 0 8px; font-size: 1.2rem; font-weight: 600;
+      color: var(--accent);
+    }
+
+    .gallery-item p {
+      margin: 0; color: var(--muted); font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 60px; color: var(--muted); font-size: .95rem; text-align: center;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px){
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery { padding: 40px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <span>Rebecca</span>
+      </div>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="About.html">About</a></li>
+          <li><a href="Graphics.html">Graphics</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="gallery">
+      <h1 class="gallery-title">My Graphics & Design Work</h1>
+
+      <div class="gallery-grid">
+        <article class="gallery-item">
+          <img src="Images/Logo1.png" alt="Logo Design 1" loading="lazy">
+          <h3>Logo Design</h3>
+          <p>This is the main logo designed for my project. Made to be recognizable and practical. 
+        </article>
+
+        <article class="gallery-item">
+          <img src="Images/Logo2.png" alt="Logo Design 2" loading="lazy">
+          <h3>Logo Design 2</h3>
+          <p>A second logo concept for brand recognition.</p>
+        </article>
+
+        <article class="gallery-item">
+          <img src="Images/RPolicy.png" alt="RPolicy Logo 3" loading="lazy">
+          <h3>Logo 3</h3>
+          <p>RPolicy branding concept for a professional, clean logo identity.</p>
+        </article>
+
+        <!-- Add more gallery items here as you add more images -->
+        <!--
+        <article class="gallery-item">
+          <img src="Images/image2.jpg" alt="Description" loading="lazy">
+          <h3>Project Title</h3>
+          <p>Description of the graphic design work.</p>
+        </article>
+        -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <p>&copy; 2026 Rebecca. All rights reserved.</p>
+  </footer>
+</body>
+</html>

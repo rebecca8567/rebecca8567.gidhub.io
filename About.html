@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Me • Rebecca</title>
+  <meta name="description" content="About Rebecca — student in Canada studying Communications Technology." />
+
+  <style>
+    :root{
+      /* Simple, pastel pink theme (adjustable) */
+      --bg: #ffffff;           /* Light background for simplicity */
+      --text: #1f2937;         /* Slate gray text */
+      --muted: #6b7280;        /* Muted gray */
+      --card: #f8fafc;         /* Very light card */
+      --border: #e5e7eb;       /* Light border */
+      --accent: #f4a7b9;       /* Pastel pink */
+      --accent-2: #ffd6e0;     /* Lighter pink for gradients/hover */
+      --maxw: 1100px;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(0,0,0,.06);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin:0; padding:0; }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 10% -20%, rgba(244,167,185,.15), transparent 60%),
+        radial-gradient(1000px 500px at 110% 10%, rgba(255,214,224,.25), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a { color: #b91c1c; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+
+    /* Header / Nav */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(8px);
+      background: rgba(255,255,255,.7);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing:.2px; color: #111827; }
+    .brand .logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    nav ul { display: flex; gap: 16px; list-style: none; margin: 0; padding: 0; }
+    nav a { padding: 8px 10px; border-radius: 8px; color: #374151; font-weight: 600; }
+    nav a:hover { background: var(--accent-2); text-decoration: none; }
+
+    /* Main content */
+    main {
+      padding: 60px 0;
+      min-height: calc(100vh - 200px);
+    }
+
+    .about-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px;
+      box-shadow: var(--shadow);
+      margin-bottom: 40px;
+    }
+
+    .about-section h2 {
+      margin-top: 0;
+      color: var(--accent);
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .about-section p {
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <span>Rebecca</span>
+      </div>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="About.html">About</a></li>
+          <li><a href="Graphics.html">Graphics</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="about-section">
+      <h2>About Me</h2>
+      <p>Hello! I'm Rebecca, a high school student in Canada. I enjoy subjects like English and Law, and designing things. In my free time I like to read and write, and sew. 
+      </p>
+
+      <p></p>
+
+      <p></p>
+    </section>
+  </main>
+
+  <footer class="container">
+    <p>&copy; 2026 Rebecca. All rights reserved.</p>
+  </footer>
+</body>
+</html>

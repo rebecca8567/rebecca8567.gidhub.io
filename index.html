@@ -1,22 +1,235 @@
+
 <!DOCTYPE html>
-<html>
-  <head>
-  </head>
-  <body lang="en">
-	
-    <hedaer>
-    <h1>Rebecca Portfolio Website<h1>
-    <h3>Introduction</h3>
-    <p>I'm Rebecca and I am 15. I live in Canada. I am taking Communications Technology. <br/> 
-    something.</p>
-    <h3> Interests and Hobbies</h3>
-    <ul> 
-    <li>Reading</li>
-    <li>sewing </li>
-    </ul>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rebecca • Portfolio</title>
+  <meta name="description" content="Rebecca — ." />
 
+  <style>
+    :root{
+      /* Simple, pastel pink theme (adjustable) */
+      --bg: #ffffff;           /* Light background for simplicity */
+      --text: #1f2937;         /* Slate gray text */
+      --muted: #6b7280;        /* Muted gray */
+      --card: #f8fafc;         /* Very light card */
+      --border: #e5e7eb;       /* Light border */
+      --accent: #f4a7b9;       /* Pastel pink */
+      --accent-2: #ffd6e0;     /* Lighter pink for gradients/hover */
+      --maxw: 1100px;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(0,0,0,.06);
+    }
 
+    * { box-sizing: border-box; }
+    html, body { margin:0; padding:0; }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 10% -20%, rgba(244,167,185,.15), transparent 60%),
+        radial-gradient(1000px 500px at 110% 10%, rgba(255,214,224,.25), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
 
+    a { color: #b91c1c; text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
-  </body> 
-</html> 
+    .container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+
+    /* Header / Nav */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(8px);
+      background: rgba(255,255,255,.7);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing:.2px; color: #111827; }
+    .brand .logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    nav ul { display: flex; gap: 16px; list-style: none; margin: 0; padding: 0; }
+    nav a { padding: 8px 10px; border-radius: 8px; color: #374151; font-weight: 600; }
+    nav a:hover { background: var(--accent-2); text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      padding: 70px 0 30px;
+      display: grid; grid-template-columns: 1.2fr .8fr; gap: 28px; align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 56px);
+      line-height: 1.1; margin: 0 0 14px;
+      background: linear-gradient(180deg, #111827, #6b7280);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .tagline { color: var(--muted); font-size: 1.05rem; margin-bottom: 18px; }
+    .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #111827; font-weight: 800; padding: 10px 14px; border-radius: 12px;
+      box-shadow: var(--shadow); border: 1px solid var(--border); cursor: pointer;
+    }
+    .btn.secondary {
+      background: transparent; color: #111827;
+      border: 1px solid var(--border);
+    }
+    .portrait {
+      width: 100%; aspect-ratio: 1/1; border-radius: 16px; object-fit: cover;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      background: #fff;
+    }
+
+    /* Sections */
+    section { padding: 26px 0; scroll-margin-top: 84px; }
+    .section-title {
+      font-size: 1.6rem; margin: 4px 0 16px; font-weight: 800;
+      background: linear-gradient(180deg, #111827, #6b7280);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    .cards {
+      display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px;
+    }
+    .card {
+      grid-column: span 12;
+      background: linear-gradient(180deg, #ffffff, #fdf2f8);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px; box-shadow: var(--shadow);
+    }
+
+    .pill {
+      display: inline-block; padding: 6px 10px; border-radius: 999px;
+      background: #ffe4ec; color: #9f1239; font-size: .9rem; margin-right: 6px; margin-bottom: 6px;
+      border: 1px solid #fecdd3;
+    }
+
+    .project { display: grid; grid-template-columns: 1fr 1.1fr; gap: 14px; align-items: start; }
+    .project img {
+      width: 100%; border-radius: 12px; border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 60px; color: var(--muted); font-size: .95rem; text-align: center;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero { grid-template-columns: 1fr; }
+      .project { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <span>Rebecca</span>
+      </div>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="About.html">About</a></li>
+          <li><a href="Graphics.html">Graphics</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="home-title">
+      <div>
+        <h1 id="home-title">Hi, I’m Rebecca</h1>
+        <p class="tagline">Grade 10 student exploring Communications Technology, digital design, and creative media.</p>
+        <div class="cta">
+          <a class="btn" href="#hobbies" aria-label="View Hobbies">View Hobbies</a>
+          <a class="btn secondary" href="#contact" aria-label="Contact Me">Contact Me</a>
+        </div>
+      </div>
+      <!-- Replace with your photo URL if you have one -->
+      <img class="portrait" src="assets/profile.jpg" alt="Portrait of Rebecca" onerror="this.style.display='none'">
+    </section>
+
+    <!-- Hobbies -->
+    <section id="hobbies" aria-labelledby="hobbies-title">
+      <h2 class="section-title" id="hobbies-title">Hobbies</h2>
+      <div class="card">
+        <p>Outside of class, I love:</p>
+        <span class="pill">Reading</span>
+        <span class="pill">Sewing</span>
+      </div>
+    </section>
+
+    <!-- Skills (placeholder) -->
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 class="section-title" id="skills-title">Skills</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Communications Technology</h3>
+          <p>
+            <span class="pill">Video Editing</span>
+            <span class="pill">Photoediting</span>
+            <span class="pill"></span>
+          </p>
+          <h3>Tools</h3>
+          <p>
+            <span class="pill">Canva</span>
+            <span class="pill">Photopea</span>
+            <span class="pill"></span>
+          </p>
+          <h3>Other</h3>
+          <p>
+            <span class="pill">Teamwork</span>
+            <span class="pill">Presentations</span>
+            <span class="pill">Creativity</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact (placeholder) -->
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 class="section-title" id="contact-title">Contact</h2>
+      <div class="card">
+        <p>Email: <a href="mailto:eatonr@limestone.on.ca">eatonr@limestone.on.ca</a></p>
+        <p>
+          
+          <a href="#" aria-label="GitHub profile">GitHub</a> ·
+          <a href="#" aria-label="Other link">Other</a>
+        </p>
+        <!-- Optional: Use a service like Formspree for a simple contact form without a backend -->
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Rebecca. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Update year automatically
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Smooth scroll
+    document.documentElement.style.scrollBehavior = 'smooth';
+  </script>
+</body>
+</html>
